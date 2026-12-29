@@ -76,7 +76,7 @@ def studentify_main(arguments):
     if out_path is None:
         if not flags['noBackup']:
             backup_path = os.path.abspath("studentify_backup")
-            logger.debug("backing up files in: %s", backup_path)
+            logger.debug(f"backing up files in: {backup_path}")
             os.makedirs(backup_path)
             for i in in_paths:
                 if os.path.isfile(i):
@@ -93,7 +93,7 @@ def studentify_main(arguments):
             try:
                 check_path(out_path, False)
             except argparse.ArgumentTypeError as inst:
-                logger.error("%s. Use --force to overwrite the file.", inst)
+                logger.error(f"{inst}. Use --force to overwrite the file.")
                 sys.exit(1)
         is_file = os.path.isfile(out_path) if os.path.exists(out_path) else os.path.isfile(in_paths[0])
         studentify_one(in_paths[0], out_path, is_file, flags)
@@ -102,7 +102,7 @@ def studentify_main(arguments):
             try:
                 check_path(out_path, False)
             except argparse.ArgumentTypeError as inst:
-                logger.error("%s. Use --force to overwrite the directory.", inst)
+                logger.error(f"{inst}. Use --force to overwrite the directory.")
                 sys.exit(1)
         studentify_multiple(in_paths, out_path, flags)
 
@@ -116,7 +116,7 @@ def studentify_one(input_path : str, output_path : str, output_is_file : bool, f
     if input_path == output_path:
         if os.path.isfile(input_path):
             assert output_is_file, f"{output_path} is actually an existing file"
-            logger.debug("%s -> %s", input_path, input_path)
+            logger.debug(f"{input_path} -> {input_path}")
             process_file(input_path, flags)
         if os.path.isdir(input_path):
             assert not output_is_file, f"{output_path} is actually an existing directory"
@@ -130,7 +130,7 @@ def studentify_one(input_path : str, output_path : str, output_is_file : bool, f
             if not os.path.exists(output_dir):
                 os.makedirs(output_dir)
             shutil.copy(input_path, output_path)
-            logger.debug("%s -> %s", input_path, output_path)
+            logger.debug(f"{input_path} -> {output_path}")
             process_file(output_path, flags)
         else:
             output_file = os.path.join(output_path, os.path.basename(input_path))
@@ -165,7 +165,7 @@ def process_file(file_path : str, flags : dict):
     _, ext = os.path.splitext(file_path)
     file_lang = [lang for lang in SUPP_LANG if ext in lang.extensions]
     if not file_lang:
-        logger.debug("No supported language found for file %s", file_path)
+        logger.debug(f"No supported language found for file {file_path}")
     else:
         lang = file_lang[0]
         # open a temporary file
